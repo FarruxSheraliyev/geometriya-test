@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="google-site-verification" content="HS_zfP3nmLkrehbMegt6c4-a6LFg6go7pUf2BwMhdBQ" />
+<meta name="claude:search" content="Geometriya fanidan interaktiv test sayti o‘zbek tilida. Mavzu: aylana va doira, 15 ta boshlang‘ich darajadagi savol, har biri uchun 2 daqiqalik taymer. Oq, ko‘k va och kulrang ranglarda, telefon va kompyuterga moslashgan viktorina.">
+
+<title>GEOMETRIYA TEST — Aylana va doira</title>
+<style>
+:root{
+  --bg:#f3f6fb; --card:#ffffff; --ink:#14233b; --muted:#5d6b82;
+  --blue:#2563eb; --blue-d:#1d4ed8; --blue-l:#e8f0ff; --line:#dbe3ef;
+  --warn:#d64545; --ok:#2563eb;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1829;--card:#18243a;--ink:#e8eefb;--muted:#9fb0cc;--blue:#5b8cff;--blue-d:#7aa2ff;--blue-l:#1f3157;--line:#2a3a58;--warn:#ff7b7b;}
+}
+:root[data-theme="dark"]{--bg:#0f1829;--card:#18243a;--ink:#e8eefb;--muted:#9fb0cc;--blue:#5b8cff;--blue-d:#7aa2ff;--blue-l:#1f3157;--line:#2a3a58;--warn:#ff7b7b;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5;display:flex;flex-direction:column;align-items:center;padding:20px 16px 40px}
+.brand{font-weight:800;letter-spacing:.12em;font-size:.95rem;color:var(--blue);margin:8px 0 20px}
+.card{width:100%;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px 28px;box-shadow:0 10px 30px rgba(37,99,235,.08)}
+[hidden]{display:none!important}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:14px 32px;background:var(--blue);color:#fff;font-size:1.05rem;transition:background .2s,transform .15s}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.ghost{background:var(--blue-l);color:var(--blue)}
+.btn.ghost:hover{background:var(--line)}
+#home{text-align:center}
+.emblem{width:150px;height:150px;margin:0 auto 8px;display:block}
+.emblem .spin{transform-origin:100px 100px;animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.1;margin:10px 0 14px;font-weight:800}
+.lead{color:var(--muted);max-width:46ch;margin:0 auto 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 28px;padding:0;list-style:none}
+.facts li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.92rem;color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.count{font-weight:700}
+.count span{color:var(--muted);font-weight:600}
+.timer{display:inline-flex;align-items:center;gap:8px;background:var(--blue-l);color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums;border-radius:999px;padding:8px 18px;font-size:1.1rem;transition:background .3s,color .3s}
+.timer.low{color:var(--warn);background:rgba(214,69,69,.12)}
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .35s ease}
+.question{font-size:clamp(1.2rem,4.5vw,1.5rem);font-weight:700;line-height:1.35;margin:0 0 20px}
+.opts{display:grid;gap:12px;margin-bottom:26px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;font-size:1.02rem;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:13px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--blue)}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--muted);font-size:.95rem;transition:background .2s,color .2s}
+.opt.sel{border-color:var(--blue);background:var(--blue-l)}
+.opt.sel b{background:var(--blue);color:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hint{color:var(--muted);font-size:.9rem}
+#result{text-align:center}
+.ring{width:170px;height:170px;margin:0 auto 10px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;font-weight:800;color:var(--blue)}
+.msg{color:var(--muted);margin:6px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 6px}
+.stat strong{display:block;font-size:1.6rem;line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+.stat.good strong{color:var(--blue)}
+.stat.bad strong{color:var(--warn)}
+@media (max-width:480px){.card{padding:24px 18px;border-radius:24px}.foot{flex-direction:column-reverse;align-items:stretch}.foot .btn{width:100%}.hint{text-align:center}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="brand">GEOMETRIYA TEST</div>
+
+<main class="card">
+  <section id="home">
+    <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="Radius va diametr chizilgan aylana">
+      <circle cx="100" cy="100" r="78" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="5"/>
+      <g class="spin">
+        <line x1="100" y1="100" x2="178" y2="100" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="178" cy="100" r="6" fill="var(--blue)"/>
+      </g>
+      <circle cx="100" cy="100" r="6" fill="var(--ink)"/>
+    </svg>
+    <h1>Aylana va doira</h1>
+    <p class="lead">Aylana va doira mavzusi bo‘yicha boshlang‘ich darajadagi bilimingizni sinab ko‘ring. Savollar oddiy ta’riflar va qisqa hisob-kitoblardan iborat.</p>
+    <ul class="facts">
+      <li>15 ta savol</li>
+      <li>Har biriga 2 daqiqa</li>
+      <li>4 ta javob varianti</li>
+    </ul>
+    <button class="btn" id="startBtn" type="button">TESTNI BOSHLASH</button>
+  </section>
+
+  <section id="test" hidden>
+    <div class="top">
+      <div class="count" aria-live="polite">Savol <span id="cur">1</span> / <span id="tot">15</span></div>
+      <div class="timer" id="timer" role="timer" aria-label="Qolgan vaqt">02:00</div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <h2 class="question" id="qText"></h2>
+    <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+    <div class="foot">
+      <span class="hint">Faqat bitta javobni tanlang</span>
+      <button class="btn" id="nextBtn" type="button">Keyingi savol</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <h1 style="font-size:1.8rem;margin-top:0">Test yakunlandi</h1>
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <circle id="ringFill" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s ease"/>
+      </svg>
+      <div class="pct" id="pct">0%</div>
+    </div>
+    <p class="msg" id="msg"></p>
+    <div class="stats">
+      <div class="stat good"><strong id="rOk">0</strong><span>To‘g‘ri javoblar</span></div>
+      <div class="stat bad"><strong id="rBad">0</strong><span>Noto‘g‘ri javoblar</span></div>
+      <div class="stat"><strong id="rScore">0</strong><span>Umumiy ball</span></div>
+    </div>
+    <button class="btn" id="retryBtn" type="button">QAYTA ISHLASH</button>
+  </section>
+</main>
+
+<script>
+(function(){
+  var QUESTIONS = [
+    {q:"Aylananing markazidan uning istalgan nuqtasigacha bo‘lgan masofa nima deb ataladi?", o:["Diametr","Radius","Vatar","Urinma"], a:1},
+    {q:"Aylananing diametri uning radiusidan necha marta katta?", o:["1 marta","3 marta","2 marta","4 marta"], a:2},
+    {q:"Aylananing radiusi 5 sm. Uning diametri necha sm?", o:["10 sm","5 sm","15 sm","25 sm"], a:0},
+    {q:"Aylananing diametri 12 sm. Uning radiusi necha sm?", o:["24 sm","12 sm","6 sm","4 sm"], a:2},
+    {q:"Aylananing markazidan o‘tuvchi vatar nima deb ataladi?", o:["Radius","Urinma","Yoy","Diametr"], a:3},
+    {q:"Aylananing ikki nuqtasi orasida joylashgan qismi nima deb ataladi?", o:["Yoy","Vatar","Radius","Urinma"], a:0},
+    {q:"Aylana uzunligi qaysi formula bilan topiladi? (r — radius)", o:["π · r²","2 · π · r","π · r","2 · r"], a:1},
+    {q:"Doira yuzi qaysi formula bilan topiladi? (r — radius)", o:["2 · π · r","π · d","π · r²","2 · r²"], a:2},
+    {q:"Radiusi 3 sm bo‘lgan aylananing uzunligini toping. (π ≈ 3,14)", o:["9,42 sm","18,84 sm","28,26 sm","6,28 sm"], a:1},
+    {q:"Radiusi 2 sm bo‘lgan doiraning yuzini toping. (π ≈ 3)", o:["24 sm²","6 sm²","12 sm²","18 sm²"], a:2},
+    {q:"Aylana bilan chegaralangan tekislik qismi nima deb ataladi?", o:["Doira","Kesma","Burchak","To‘g‘ri chiziq"], a:0},
+    {q:"π soni taxminan nechaga teng?", o:["2,14","3,14","4,13","1,41"], a:1},
+    {q:"Diametri 8 sm bo‘lgan aylananing uzunligini toping. (π ≈ 3, C = π · d)", o:["32 sm","16 sm","48 sm","24 sm"], a:3},
+    {q:"Bitta aylanada nechta diametr o‘tkazish mumkin?", o:["1 ta","2 ta","4 ta","Cheksiz ko‘p"], a:3},
+    {q:"Aylanaga urinma chiziq aylana bilan nechta umumiy nuqtaga ega?", o:["0 ta","1 ta","2 ta","3 ta"], a:1}
+  ];
+  var TIME = 120, LETTERS = ["A","B","C","D"];
+  var idx = 0, answers = [], deadline = 0, timerId = null;
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    ["home","test","result"].forEach(function(s){ $(s).hidden = (s !== id); });
+    window.scrollTo(0,0);
+  }
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+
+  function startTest(){
+    idx = 0; answers = new Array(QUESTIONS.length).fill(null);
+    $("tot").textContent = QUESTIONS.length;
+    show("test");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var item = QUESTIONS[idx];
+    $("cur").textContent = idx + 1;
+    $("prog").style.width = (idx / QUESTIONS.length * 100) + "%";
+    $("qText").textContent = item.q;
+    $("nextBtn").textContent = (idx === QUESTIONS.length - 1) ? "Testni yakunlash" : "Keyingi savol";
+    var box = $("opts"); box.innerHTML = "";
+    item.o.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt";
+      b.setAttribute("role","radio"); b.setAttribute("aria-checked","false");
+      var l = document.createElement("b"); l.textContent = LETTERS[i];
+      var t = document.createElement("span"); t.textContent = text;
+      b.appendChild(l); b.appendChild(t);
+      b.addEventListener("click", function(){ choose(i); });
+      box.appendChild(b);
+    });
+    startTimer();
+  }
+
+  function choose(i){
+    answers[idx] = i;
+    Array.prototype.forEach.call($("opts").children, function(el, k){
+      var on = (k === i);
+      el.classList.toggle("sel", on);
+      el.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+
+  function startTimer(){
+    clearInterval(timerId);
+    deadline = Date.now() + TIME * 1000;
+    updateTimer();
+    timerId = setInterval(updateTimer, 250);
+  }
+  function updateTimer(){
+    var left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    var el = $("timer");
+    el.textContent = fmt(left);
+    el.classList.toggle("low", left <= 15);
+    if (left <= 0) { goNext(); }
+  }
+
+  function goNext(){
+    clearInterval(timerId);
+    if (idx < QUESTIONS.length - 1) { idx++; renderQuestion(); }
+    else { finish(); }
+  }
+
+  function finish(){
+    clearInterval(timerId);
+    var ok = 0;
+    QUESTIONS.forEach(function(q, i){ if (answers[i] === q.a) ok++; });
+    var total = QUESTIONS.length, bad = total - ok, pct = Math.round(ok / total * 100);
+    $("rOk").textContent = ok;
+    $("rBad").textContent = bad;
+    $("rScore").textContent = ok + " / " + total;
+    $("pct").textContent = pct + "%";
+    $("msg").textContent = pct >= 80 ? "Ajoyib natija! Mavzuni yaxshi bilasiz."
+      : pct >= 50 ? "Yaxshi! Yana bir marta urinib ko‘ring."
+      : "Mavzuni takrorlab, testni qayta ishlang.";
+    show("result");
+    var ring = $("ringFill");
+    ring.style.strokeDashoffset = 326.7;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      ring.style.strokeDashoffset = 326.7 * (1 - pct / 100);
+    }); });
+  }
+
+  $("startBtn").addEventListener("click", startTest);
+  $("nextBtn").addEventListener("click", goNext);
+  $("retryBtn").addEventListener("click", startTest);
+})();
+</script>
+</body>
+</html>
